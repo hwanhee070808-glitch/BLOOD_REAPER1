@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "UserSave": {
+      "title": "UserSave",
+      "description": "Private per-user cloud save data for BLOOD REAPER including progression, 10 stats, 20 skill tree nodes, SOUL currency, costumes, inventory, transaction log, and game settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the owning player" },
+        "displayName": { "type": "string", "description": "Display nickname or email prefix" },
+        "schemaVersion": { "type": "integer", "description": "Save schema version (1)" },
+        "souls": { "type": "integer", "description": "Total SOUL currency" },
+        "bestLevel": { "type": "integer", "description": "Highest level reached" },
+        "bestTime": { "type": "number", "description": "Longest survival time in seconds" },
+        "bestKills": { "type": "integer", "description": "Highest monster kill count" },
+        "highestStage": { "type": "integer", "description": "Highest stage unlocked or reached (1-15)" },
+        "unlockedStages": { "type": "integer", "description": "Unlocked stages count (1-15)" },
+        "selectedDifficulty": { "type": "string", "description": "Selected difficulty (normal, hard, nightmare, hell)" },
+        "stageRecords": { "type": "object", "description": "Best clear records per stage (max 15)" },
+        "codex": { "type": "object", "description": "Discovered/killed monsters, bosses, and items" },
+        "accountLevel": { "type": "integer", "description": "Persistent character level" },
+        "accountXp": { "type": "number", "description": "Current persistent character XP" },
+        "statPoints": { "type": "integer", "description": "Unspent stat allocation points" },
+        "statLevels": { "type": "object", "description": "Allocated ranks for the 10 character stats" },
+        "skillPoints": { "type": "integer", "description": "Unspent skill tree points" },
+        "skillTree": { "type": "object", "description": "Unlocked ranks for the 20 skill tree nodes" },
+        "upgrades": { "type": "object", "description": "Legacy permanent SOUL upgrade ranks" },
+        "ownedCostumes": { "type": "array", "description": "List of owned costume IDs (max 10)" },
+        "equippedCostume": { "type": "string", "description": "Currently equipped costume ID" },
+        "inventory": { "type": "array", "description": "Owned equipment items (max 60)" },
+        "equipped": { "type": "object", "description": "Equipped item UID per slot" },
+        "transactions": { "type": "array", "description": "Recent shop buy/sell history (max 40)" },
+        "settings": { "type": "object", "description": "Client language, audio, visual, and control settings" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Initial cloud save timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last cloud save timestamp" }
+      },
+      "required": [
+        "ownerId",
+        "schemaVersion",
+        "souls",
+        "bestLevel",
+        "bestTime",
+        "bestKills",
+        "highestStage",
+        "unlockedStages",
+        "selectedDifficulty",
+        "stageRecords",
+        "codex",
+        "accountLevel",
+        "accountXp",
+        "statPoints",
+        "statLevels",
+        "skillPoints",
+        "skillTree",
+        "upgrades",
+        "ownedCostumes",
+        "equippedCostume",
+        "inventory",
+        "equipped",
+        "transactions",
+        "settings",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSave" },
+      "description": "Private player save document isolated strictly to request.auth.uid == userId."
+    }
+  }
+}

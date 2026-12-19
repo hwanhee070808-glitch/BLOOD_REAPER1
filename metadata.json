@@ -1,0 +1,6 @@
+{
+  "name": "루나의 픽셀 룸",
+  "description": "첨부한 캐릭터 시트에서 분리한 16종의 픽셀 스프라이트로 움직이는 인터랙티브 캐릭터 룸, 표정·대사 스튜디오, 스프라이트 도감.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
